@@ -1,18 +1,18 @@
 # Production Readiness Checklist
 
-Use this when judging whether an app, site, service, feature, or PR is ready to deploy. Treat readiness as a gate based on checked evidence, not optimism.
+Use this for an explicit deployment or release-readiness decision. Identify the candidate, deployment target, required checks, and the highest-impact change before choosing checklist items. Use the verdict definitions in [the main skill](../SKILL.md).
 
-## Release Status Rules
+## Required Evidence
 
-- Use `Not ready` when build/start fails, the app cannot run, a core flow is broken, a Blocker security issue exists, required environment variables are unknown, deployment config is missing for the intended platform, or critical checks were impossible to run.
-- Use `Conditionally ready` when no blocker is confirmed but there are unresolved High/Medium risks that need owner acceptance, staging verification, migration planning, or operational follow-up.
-- Use `Ready from checked scope` only when build/start/tests for the requested scope pass, core flows were checked, required deployment settings are known, and untested areas are explicitly listed.
+- For each material gate, record the evidence source for the candidate, the observed result, and the verification environment. Name the missing prerequisite or check when evidence is unavailable.
+- Treat a confirmed failure such as a broken core flow as a failed gate. Treat an inaccessible staging flow as an unverified gate and say what evidence would resolve it.
+- Scale depth to the change. A small documentation change may only need a relevant docs or CI check, while a migration can require evidence of compatibility, rollout, and recovery. Record who must accept any residual risk and whether acceptance was actually given.
 
 ## Build And Runtime
 
-- Verify clean dependency install or explain why existing install was reused.
-- Run production build, not only development server startup.
-- Run production start or preview command when available.
+- Check that the candidate can be reproduced when material, using an authorized clean install or matching CI evidence.
+- Verify the production build for the candidate. A successful development server launch covers development startup only.
+- Verify production startup through an existing authorized runtime or matching CI evidence. Run a local start or preview command only when explicitly requested and permitted. Record any material gap in startup coverage.
 - Check runtime version requirements: Node, Python, Go, Java, Docker base image, package manager, and lockfile.
 - Check build output for ignored fatal warnings, missing assets, route generation errors, hydration errors, and environment access failures.
 - Check static assets, public paths, image optimization, routing rewrites, API routes, and serverless/runtime compatibility.

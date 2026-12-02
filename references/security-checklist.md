@@ -1,13 +1,11 @@
 # Security QA Checklist
 
-Use this for evidence-backed security QA. It is not a penetration-test playbook. Do not claim exploitability without a concrete path, affected asset, and supporting code or runtime evidence.
+Use this for defensive security QA from code, configuration, and authorized test evidence. Record the affected asset, reachable trust boundary, and observed impact before claiming application exposure.
 
 ## Triage Rules
 
-- Mark exposed secrets, auth bypass, privilege escalation, unauthenticated sensitive data access, unsafe file upload execution, production debug exposure, and critical dependency advisories as `Blocker` unless proven unreachable.
-- Mark missing server-side authorization on sensitive operations, stored or reflected XSS paths, SQL/NoSQL injection paths, insecure direct object references, weak session handling, and high dependency advisories as `High`.
-- Mark missing hardening headers, incomplete rate limits, weak validation on low-impact inputs, and unclear security ownership as `Medium` unless paired with a concrete exploit path.
-- Mark minor defense-in-depth gaps as `Low`.
+- Use severity from [the main skill](../SKILL.md) and assess the scope, affected data and roles, reachability, and likely impact. Confirmed exposure of a production secret or unrestricted access to highly sensitive data can be a Blocker. Assess limited privilege, exposure, and hardening gaps against their observed consequences.
+- For an advisory, record the cited advisory severity and affected resolved version separately from application severity. Check deployment inclusion, configuration, and relevant code-path usage. If exposure is uncertain, report the advisory and name the missing evidence as a risk. Apply any documented release policy for advisories separately from the application impact assessment.
 
 ## Evidence To Collect
 
@@ -38,7 +36,7 @@ Use this for evidence-backed security QA. It is not a penetration-test playbook.
 
 - Identify roles, ownership checks, tenant boundaries, admin gates, and resource identifiers.
 - Check every sensitive read/write/delete/export action enforces authorization on the server.
-- Check users cannot change identifiers in URLs or request bodies to access another user's or tenant's data.
+- Review server-side ownership and tenant checks, supported by existing defensive tests that use isolated fixtures for each role when available.
 - Check admin UI restrictions are backed by server checks.
 - Check webhooks and background jobs validate event ownership and source authenticity.
 
@@ -68,7 +66,7 @@ Use this for evidence-backed security QA. It is not a penetration-test playbook.
 
 ## Dependencies And Supply Chain
 
-- Run the repository's audit tool when available: `npm audit`, `pnpm audit`, `yarn npm audit`, `bun audit`, `pip-audit`, `safety`, `cargo audit`, `govulncheck`, or the ecosystem equivalent.
+- Use the repository's existing read-only advisory check or candidate-specific CI output where relevant. Confirm network and registry scope first. Keep dependency fixes outside an audit-only pass.
 - Record critical/high advisories with package name, severity, affected range, fix availability, and whether the vulnerable path is used.
 - Check lockfile presence and package manager consistency.
 - Check postinstall scripts, unpinned external scripts, CDN dependencies, and build-time code generation for unexpected risk.

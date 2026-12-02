@@ -34,7 +34,12 @@ $a28-qa-assistant run smoke QA on this feature before release
 
 ## Requirements and Scope
 
-The skill uses the project’s available tests, runtime, and browser tooling; unavailable checks must be reported as untested rather than passed. It avoids destructive commands, data migrations, load tests, security attack tooling, and audit-fix commands unless the user explicitly approves them.
+The skill uses the project's available tests, CI, runtime, and browser tooling. It reports unavailable checks as unverified and gives a release verdict when the request calls for one. Keep security checks defensive and follow the core authorization boundaries for startup, migrations, destructive commands, load tests, and automated dependency fixes.
+
+## Workflow references
+
+- [Superpowers verification-before-completion](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md#the-gate-function) informed the requirement to match each pass claim to relevant results and rerun the original failing check after an authorized fix.
+- [Production Readiness](https://github.com/magnus919/agent-skills/blob/main/production-readiness/SKILL.md#risk-classes-and-evidence-scaling) informed the use of risk-proportionate checks and explicit evidence gaps in readiness decisions.
 
 ## AI Model Support
 

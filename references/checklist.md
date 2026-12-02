@@ -4,12 +4,11 @@ Use this checklist for product behavior and general QA coverage. Use `security-c
 
 ## Baseline Commands
 
-- Install or verify dependencies with the repository's package manager.
-- Run lint, typecheck, test, and production build scripts when present.
-- Start the app locally when UI or runtime behavior matters.
-- Capture command failures with the failing command, exit status, and relevant error lines.
-- Prefer existing package scripts over invented commands.
-- Do not run commands that mutate production data, rewrite dependencies, or apply automatic fixes unless the user asked for fixes.
+- Reuse installed dependencies when suitable. Follow repository conventions and applicable permissions for any required installation.
+- Choose existing lint, type, build, and test commands that cover the requested change. Check script configuration for startup or external side effects before running it.
+- Use an existing authorized app when UI or runtime behavior matters. Start a local server only when explicitly requested and permitted.
+- Record the command, candidate revision or artifact, relevant environment, and result. Include exit status and relevant excerpts for failures. Note skipped tests and prerequisites that blocked execution.
+- Preserve production data and existing dependencies. Migrations, destructive actions, and automated fixes require explicit authorization and applicable permissions.
 
 ## UI And Interaction
 
@@ -30,7 +29,7 @@ Use this checklist for product behavior and general QA coverage. Use `security-c
 
 ## Data And State
 
-- Check create, read, update, delete, optimistic update, refresh, and back/forward behavior when relevant.
+- Check create, read, update, delete, optimistic update, refresh, and back/forward when relevant. Verify state changes using disposable test data and sandboxed integrations in the authorized environment.
 - Check state persistence after reload and route changes.
 - Check error handling for failed API calls and invalid server responses.
 - Check time, currency, number, timezone, and locale handling when present.

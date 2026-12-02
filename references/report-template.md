@@ -2,11 +2,11 @@
 
 Use this shape for strict QA or release-readiness reports. Keep it concise; omit sections that do not apply.
 
-## Status
+## Release Status (readiness requests only)
 
-`Not ready`, `Conditionally ready`, or `Ready from checked scope`.
+Use `Not ready`, `Readiness unverified`, `Conditionally ready`, or `Ready from checked scope` as defined in [the main skill](../SKILL.md).
 
-One sentence explaining the gate decision with the strongest evidence.
+Name the candidate and environment. Explain the decision with the strongest evidence or the material check that is still missing.
 
 ## Findings
 
@@ -14,10 +14,10 @@ List confirmed issues first, ordered by severity.
 
 ```text
 [Severity] Title
-Evidence: command, screenshot, console/network error, or file:line.
-Impact: user, security, operational, or deployment consequence.
-Repro: exact command or steps.
-Fix direction: concrete next action.
+Evidence — command, screenshot, console/network error, or file and line.
+Impact — user, security, operational, or deployment consequence.
+Reproduction — exact permitted command or steps.
+Fix direction — concrete next action.
 ```
 
 ## Risks And Unknowns
@@ -30,10 +30,9 @@ List suggestions that are not confirmed defects.
 
 ```text
 [Priority] Title
-Evidence: observed code, UI behavior, command result, missing config, or untested area.
-Benefit: why this reduces risk or improves quality.
-Suggested change: concrete implementation direction.
-Release impact: blocks release, accept as risk, or defer.
+Evidence — observed code, behavior, or check result.
+Benefit — why this reduces risk or improves quality.
+Suggested change — concrete implementation direction.
 ```
 
 ## Checks Run
@@ -45,6 +44,6 @@ Release impact: blocks release, accept as risk, or defer.
 
 - Check name: reason it was skipped.
 
-## Release Gate
+## Release Gate (readiness requests only)
 
 State the smallest specific condition required to move forward, such as fixing blockers, accepting a documented risk, adding env values, verifying staging auth, or rerunning a failed build.
