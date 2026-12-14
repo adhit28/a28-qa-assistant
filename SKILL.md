@@ -24,6 +24,10 @@ Review authorizes in-scope evidence gathering. Destructive actions, migrations, 
 
 Keep security QA defensive and redact sensitive evidence. Read the [security checklist](references/security-checklist.md) for a requested security pass or a material change to a trust boundary. Distinguish affected installed dependency versions from deployed exposure. Use the dedicated security-review skill for explicit best-practices reviews when available.
 
+For every new file, follow project instructions, tooling and nearby examples for naming and placement. Reuse folders and leave unrelated files in place.
+
+Keep temporary fixtures, logs and raw evidence in a private task folder outside the checkout. Report inline by default. Reuse the project’s existing external report folder and layout across skills. Otherwise route requested HTML reports to the sibling `<project>-reports/qa/YYYY-MM-DD/` with unique names. Keep these artifacts out of commits.
+
 ## Report
 
 Lead with confirmed findings in impact order. Include severity, affected behavior, file and line or reproduction, impact and a concrete fix direction. Separate unverified risks with missing checks from improvements supported by observations. Include checks run and material gaps. Use the [report template](references/report-template.md) when useful for strict or release reports.
